@@ -1,0 +1,6 @@
+body { background: #f5f7fb; }
+main { min-height: calc(100vh - 120px); }
+.hero { background: linear-gradient(135deg, #3b2f8f, #6a5acd); color: #fff; }
+.course-card { transition: transform 0.15s; }
+.course-card:hover { transform: translateY(-3px); }
+.text-break-all { overflow-wrap: anywhere; }
