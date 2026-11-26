@@ -106,10 +106,24 @@ All start with `/api`. 🔒 = needs login token (`Authorization: Bearer <token>`
 
 ## Deployment
 
-The backend serves the built React app, so only one server is needed (for example on Render or Railway):
-- Build command: `npm run build`
-- Start command: `npm start`
-- Set the same values as `.env` in the host's environment settings, and use a MongoDB Atlas link for `MONGO_URI`.
+The project is ready for **Vercel** (free Hobby plan) with a **MongoDB Atlas** free database:
+- `vercel.json` builds the React app and serves it as the website.
+- `api/index.js` runs the Express API as a Vercel function at `/api/...`.
+- The admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` is created automatically on the first request.
+
+Deploy from your computer with the Vercel CLI (no GitHub connection needed):
+1. In the `final-project` folder run `npx vercel login` and log in with your email.
+2. Run `npx vercel` and answer the questions (accept the defaults).
+3. Add the settings (each command asks for the value):
+   ```
+   npx vercel env add MONGO_URI production
+   npx vercel env add JWT_SECRET production
+   npx vercel env add ADMIN_EMAIL production
+   npx vercel env add ADMIN_PASSWORD production
+   ```
+4. Run `npx vercel --prod`. It prints your live link.
+
+It can also run on any Node host as one server: build command `npm run build`, start command `npm start`.
 
 ## Common problems
 

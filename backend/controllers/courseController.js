@@ -6,8 +6,14 @@ const escapeRegex = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'
 
 const findOwnCourse = async (req, res) => {
   const course = await Course.findById(req.params.id)
-  if (!course) return res.status(404).json({ message: 'Course not found' })
-  if (req.user.role !== 'admin' && !course.instructor.equals(req.user._id)) return res.status(403).json({ message: 'You can only change your own courses' })
+  if (!course) {
+    res.status(404).json({ message: 'Course not found' })
+    return null
+  }
+  if (req.user.role !== 'admin' && !course.instructor.equals(req.user._id)) {
+    res.status(403).json({ message: 'You can only change your own courses' })
+    return null
+  }
   return course
 }
 
