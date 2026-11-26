@@ -2,6 +2,20 @@
 
 LearnHub is a full stack learning website. Students browse and enroll in courses, instructors create courses and lessons, and admins manage users and see stats.
 
+**Live app:** https://learnhub-puce-two.vercel.app
+**GitHub:** https://github.com/SufianAmritm/learnhub-mern
+
+### Demo accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Instructor | ayesha@learnhub.com | teach123 |
+| Instructor | bilal@learnhub.com | teach123 |
+| Student | sara@learnhub.com | learn123 |
+| Student | usman@learnhub.com | learn123 |
+
+The admin login is given in the submission notes. You can also register a new student or instructor on the Register page.
+
 ## Technologies used
 
 - **Frontend:** React (Vite), React Router, Axios, Bootstrap
