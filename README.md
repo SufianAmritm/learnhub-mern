@@ -107,9 +107,8 @@ All start with `/api`. 🔒 = needs login token (`Authorization: Bearer <token>`
 ## Deployment
 
 The project is ready for **Vercel** (free Hobby plan) with a **MongoDB Atlas** free database:
-- `vercel.json` builds the React app and serves it as the website.
-- `api/index.js` runs the Express API as a Vercel function at `/api/...`.
-- The admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` is created automatically on the first request.
+- `vercel.json` defines two services: `frontend` (React build) and `backend` (Express from `backend/app.js`). Requests to `/api/...` go to the backend, everything else to the frontend.
+- The backend connects to MongoDB on the first request, and creates the admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` if it does not exist.
 
 Deploy from your computer with the Vercel CLI (no GitHub connection needed):
 1. In the `final-project` folder run `npx vercel login` and log in with your email.
